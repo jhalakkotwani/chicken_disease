@@ -45,36 +45,28 @@ The model preparation code uses VGG16 without its original top classification la
 chicken_disease/
 ├── config/
 │   └── config.yaml
-├── research/
-│   ├── 01_data_ingestion.ipynb
-│   ├── 02_prepare_base_model.ipynb
-│   ├── 03_prepare_callbacks.ipynb
-│   ├── 04_training.ipynb
-│   ├── 05_model_evaluation.ipynb
-│   └── trials.ipynb
-├── src/
-│   └── cnnClassifier/
-│       ├── components/
-│       │   ├── data_ingestion.py
-│       │   ├── prepare_base_model.py
-│       │   ├── prepare_callbacks.py
-│       │   ├── training.py
-│       │   └── evaluation.py
-│       ├── config/
-│       ├── entity/
-│       ├── pipeline/
-│       └── utils/
+├── research/                 # Experiment and development notebooks
+├── src/cnnClassifier/
+│   ├── components/            # Data, model, training, and evaluation code
+│   ├── config/                # Configuration management
+│   ├── entity/                # Configuration data classes
+│   ├── pipeline/              # Individual pipeline stages and prediction
+│   └── utils/                 # Shared helper functions
 ├── templates/
-│   └── index.html
-├── app.py
-├── main.py
-├── params.yaml
-├── config/config.yaml
-├── dvc.yaml
-├── requirements.txt
-├── setup.py
-└── model.h5
+│   └── index.html             # Image upload page for the Flask app
+├── app.py                     # Flask prediction interface
+├── main.py                    # Runs the training stages
+├── params.yaml                # Model and training parameters
+├── dvc.yaml                   # DVC pipeline definition
+├── requirements.txt            # Python dependencies
+├── setup.py                    # Local package configuration
+├── model.h5                    # Model file currently stored at repository root
+├── scores.json                 # Evaluation metrics output
+├── detector.py                 # Separate Streamlit demo; not part of chicken workflow
+└── template.py                 # Project-structure helper script
 ```
+
+The `research/` folder contains notebooks used during development. The `.dvc/` directory stores DVC configuration, while `.dvcignore` and `.gitignore` define files ignored by DVC and Git respectively.
 
 ## Run locally
 
